@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinPlan — Financial Planning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <span class="logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline>
+            <polyline points="16 7 22 7 22 13"></polyline>
+          </svg>
+        </span>
+        <span class="logo-text">FinPlan</span>
+      </div>
+      <button class="back-btn" id="backBtn" onclick="goHome()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Kembali
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN WRAPPER -->
+  <main class="main-wrap">
+
+    <!-- ===================== HOME PAGE ===================== -->
+    <section class="page active" id="homePage">
+      <div class="hero">
+        <div class="hero-badge">✦ Smart Financial Planning</div>
+        <h1 class="hero-title">Rencanakan Masa<br /><span class="gradient-text">Depan Finansialmu</span></h1>
+        <p class="hero-sub">Gunakan kalkulator cerdas kami untuk merencanakan pensiun, pernikahan, kendaraan, dan investasi dengan lebih akurat.</p>
+      </div>
+
+      <div class="cards-grid">
+        <!-- Card 1 -->
+        <div class="menu-card" onclick="openCalculator('pensiun')">
+          <div class="card-icon-wrap" style="background: linear-gradient(135deg,#1e40af22,#60a5fa22);">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+              <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Dana Pensiun</h3>
+            <p class="card-desc">Hitung kebutuhan dana pensiun dan strategi investasi jangka panjang.</p>
+          </div>
+          <div class="card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="menu-card" onclick="openCalculator('nikah')">
+          <div class="card-icon-wrap" style="background: linear-gradient(135deg,#be185d22,#f472b622);">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Menikah</h3>
+            <p class="card-desc">Rencanakan biaya pernikahan impianmu dari awal hingga hari-H.</p>
+          </div>
+          <div class="card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="menu-card" onclick="openCalculator('kendaraan')">
+          <div class="card-icon-wrap" style="background: linear-gradient(135deg,#05766422,#34d39922);">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="3" width="15" height="13"></rect>
+              <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+              <circle cx="5.5" cy="18.5" r="2.5"></circle>
+              <circle cx="18.5" cy="18.5" r="2.5"></circle>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Kendaraan</h3>
+            <p class="card-desc">Rencanakan pembelian kendaraan impian dengan DP dan investasi yang tepat.</p>
+          </div>
+          <div class="card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="menu-card" onclick="openCalculator('investasi')">
+          <div class="card-icon-wrap" style="background: linear-gradient(135deg,#78350f22,#fbbf2422);">
+            <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+          </div>
+          <div class="card-content">
+            <h3 class="card-title">Kalkulator Investasi</h3>
+            <p class="card-desc">Simulasikan pertumbuhan investasimu dan capai target keuangan lebih cepat.</p>
+          </div>
+          <div class="card-arrow">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PENSIUN PAGE ===================== -->
+    <section class="page" id="pensiunPage">
+      <div class="calc-header">
+        <div class="calc-icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h2 class="calc-title">Dana Pensiun</h2>
+          <p class="calc-sub">Hitung kebutuhan dana pensiunmu</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <!-- Step 1 -->
+        <div class="form-step active" id="p-s1">
+          <label class="field-label">Pengeluaran Bulanan Saat Ini</label>
+          <div class="input-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="p-bulanan" placeholder="5.000.000" class="field-input currency-input" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="p-bulanan-err"></span>
+        </div>
+
+        <div class="form-step" id="p-s2">
+          <label class="field-label">Usia Sekarang</label>
+          <div class="input-wrap">
+            <input type="number" id="p-usiaNow" placeholder="30" class="field-input" min="1" max="80" autocomplete="off" />
+            <span class="input-suffix">tahun</span>
+          </div>
+          <span class="error-msg" id="p-usiaNow-err"></span>
+        </div>
+
+        <div class="form-step" id="p-s3">
+          <label class="field-label">Usia Pensiun</label>
+          <div class="input-wrap">
+            <input type="number" id="p-usiaRetire" placeholder="55" class="field-input" min="1" max="100" autocomplete="off" />
+            <span class="input-suffix">tahun</span>
+          </div>
+          <span class="error-msg" id="p-usiaRetire-err"></span>
+        </div>
+
+        <div class="form-step" id="p-s4">
+          <label class="field-label">Inflasi Tahunan</label>
+          <div class="input-wrap">
+            <input type="number" id="p-inflasi" placeholder="5" class="field-input" min="0" max="50" step="0.1" autocomplete="off" />
+            <span class="input-suffix">%</span>
+          </div>
+          <span class="error-msg" id="p-inflasi-err"></span>
+          <button class="btn-primary mt-16" id="p-calcIntermediate" onclick="calcPensiunIntermediate()">Hitung Kebutuhan Dana</button>
+        </div>
+
+        <!-- Intermediate Result -->
+        <div class="form-step" id="p-intermediate">
+          <div class="intermediate-card">
+            <p class="int-label">Dana Pensiun Dibutuhkan</p>
+            <p class="int-value" id="p-danaNeeded">—</p>
+            <div class="int-details">
+              <div class="int-row"><span>Pengeluaran tahunan saat pensiun</span><span id="p-futureExp">—</span></div>
+              <div class="int-row"><span>Lama menuju pensiun</span><span id="p-tahunPensiun">—</span></div>
+            </div>
+          </div>
+
+          <p class="section-divider">Sekarang, isi strategi investasimu</p>
+
+          <div class="form-step active" id="p-s5">
+            <label class="field-label">Dana Investasi Saat Ini</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="p-danaAwal" placeholder="50.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="p-danaAwal-err"></span>
+          </div>
+
+          <div class="form-step" id="p-s6">
+            <label class="field-label">Investasi Bulanan</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="p-bulanInv" placeholder="3.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="p-bulanInv-err"></span>
+          </div>
+
+          <div class="form-step" id="p-s7">
+            <label class="field-label">Return Investasi Tahunan</label>
+            <div class="input-wrap">
+              <input type="number" id="p-return" placeholder="12" class="field-input" min="0" max="100" step="0.1" autocomplete="off" />
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="error-msg" id="p-return-err"></span>
+            <button class="btn-primary mt-16" onclick="calcPensiunFinal()">Lihat Hasil</button>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="form-step" id="p-result">
+          <div class="result-section" id="p-resultContent"></div>
+          <button class="btn-secondary mt-16" onclick="resetCalc('pensiun')">Hitung Ulang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== NIKAH PAGE ===================== -->
+    <section class="page" id="nikahPage">
+      <div class="calc-header">
+        <div class="calc-icon-wrap" style="background:linear-gradient(135deg,#be185d22,#f472b622);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="calc-title">Pernikahan</h2>
+          <p class="calc-sub">Rencanakan biaya pernikahan impianmu</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <!-- Template Picker -->
+        <div class="form-step active" id="n-s0">
+          <label class="field-label">Pilih Template Anggaran</label>
+          <div class="template-grid">
+            <button class="template-btn" data-template="ekonomis" onclick="applyTemplate('ekonomis')">
+              <span class="tmpl-icon">🌿</span>
+              <span class="tmpl-name">Ekonomis</span>
+              <span class="tmpl-range">≤ Rp50 Juta</span>
+            </button>
+            <button class="template-btn" data-template="standar" onclick="applyTemplate('standar')">
+              <span class="tmpl-icon">✨</span>
+              <span class="tmpl-name">Standar</span>
+              <span class="tmpl-range">Rp100–200 Juta</span>
+            </button>
+            <button class="template-btn active-tmpl" data-template="sultan" onclick="applyTemplate('sultan')">
+              <span class="tmpl-icon">👑</span>
+              <span class="tmpl-name">Sultan</span>
+              <span class="tmpl-range">≥ Rp500 Juta</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cost Items -->
+        <div class="form-step active" id="n-s1">
+          <label class="field-label" style="margin-top:8px">Rincian Biaya Pernikahan</label>
+          <p class="field-hint">Kamu bisa ubah setiap nominal sesuai kebutuhan</p>
+          <div class="cost-grid" id="nikahCostGrid">
+            <!-- Generated by JS -->
+          </div>
+          <div class="total-bar">
+            <span>Total Biaya Saat Ini</span>
+            <span class="total-value" id="n-totalNow">Rp0</span>
+          </div>
+          <button class="btn-primary mt-16" id="n-nextBtn" onclick="nikahStep2()">Lanjutkan</button>
+        </div>
+
+        <!-- Step 2: Years & Inflasi -->
+        <div class="form-step" id="n-s2">
+          <label class="field-label">Menikah Dalam Berapa Tahun?</label>
+          <div class="input-wrap">
+            <input type="number" id="n-tahun" placeholder="3" class="field-input" min="0" step="0.5" autocomplete="off" />
+            <span class="input-suffix">tahun</span>
+          </div>
+          <span class="error-msg" id="n-tahun-err"></span>
+        </div>
+
+        <div class="form-step" id="n-s3">
+          <label class="field-label">Inflasi Tahunan</label>
+          <div class="input-wrap">
+            <input type="number" id="n-inflasi" placeholder="5" class="field-input" min="0" max="50" step="0.1" autocomplete="off" />
+            <span class="input-suffix">%</span>
+          </div>
+          <span class="error-msg" id="n-inflasi-err"></span>
+          <button class="btn-primary mt-16" onclick="calcNikahIntermediate()">Hitung Biaya Masa Depan</button>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="form-step" id="n-intermediate">
+          <div class="intermediate-card">
+            <p class="int-label">Biaya Pernikahan Masa Depan</p>
+            <p class="int-value" id="n-futureTotal">—</p>
+          </div>
+          <p class="section-divider">Isi strategi tabungan / investasimu</p>
+
+          <div class="form-step active" id="n-s4">
+            <label class="field-label">Dana Yang Dimiliki Saat Ini</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="n-danaAwal" placeholder="20.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="n-danaAwal-err"></span>
+          </div>
+
+          <div class="form-step" id="n-s5">
+            <label class="field-label">Investasi Bulanan</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="n-bulanInv" placeholder="5.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="n-bulanInv-err"></span>
+          </div>
+
+          <div class="form-step" id="n-s6">
+            <label class="field-label">Return Investasi Tahunan</label>
+            <div class="input-wrap">
+              <input type="number" id="n-return" placeholder="10" class="field-input" min="0" max="100" step="0.1" autocomplete="off" />
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="error-msg" id="n-return-err"></span>
+            <button class="btn-primary mt-16" onclick="calcNikahFinal()">Lihat Hasil</button>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="form-step" id="n-result">
+          <div class="result-section" id="n-resultContent"></div>
+          <button class="btn-secondary mt-16" onclick="resetCalc('nikah')">Hitung Ulang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KENDARAAN PAGE ===================== -->
+    <section class="page" id="kendaraanPage">
+      <div class="calc-header">
+        <div class="calc-icon-wrap" style="background:linear-gradient(135deg,#05766422,#34d39922);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="1" y="3" width="15" height="13"></rect>
+            <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+            <circle cx="5.5" cy="18.5" r="2.5"></circle>
+            <circle cx="18.5" cy="18.5" r="2.5"></circle>
+          </svg>
+        </div>
+        <div>
+          <h2 class="calc-title">Kendaraan</h2>
+          <p class="calc-sub">Rencanakan pembelian kendaraan impianmu</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-step active" id="k-s1">
+          <label class="field-label">Berapa Tahun Lagi Ingin Membeli?</label>
+          <div class="input-wrap">
+            <input type="number" id="k-tahun" placeholder="3" class="field-input" min="0" step="0.5" autocomplete="off" />
+            <span class="input-suffix">tahun</span>
+          </div>
+          <span class="error-msg" id="k-tahun-err"></span>
+        </div>
+
+        <div class="form-step" id="k-s2">
+          <label class="field-label">Harga Kendaraan Saat Ini</label>
+          <div class="input-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="k-harga" placeholder="300.000.000" class="field-input currency-input" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="k-harga-err"></span>
+        </div>
+
+        <div class="form-step" id="k-s3">
+          <label class="field-label">Persentase DP</label>
+          <div class="input-wrap">
+            <input type="number" id="k-dp" placeholder="30" class="field-input" min="0" max="100" step="1" autocomplete="off" />
+            <span class="input-suffix">%</span>
+          </div>
+          <span class="error-msg" id="k-dp-err"></span>
+          <div class="auto-calc-box" id="k-dpBox" style="display:none;">
+            <div class="ac-row"><span>DP Saat Ini</span><span id="k-dpNow">—</span></div>
+            <div class="ac-row"><span>Pokok KKB</span><span id="k-kkbPokok">—</span></div>
+          </div>
+        </div>
+
+        <div class="form-step" id="k-s4">
+          <label class="field-label">Inflasi Kendaraan Tahunan</label>
+          <div class="input-wrap">
+            <input type="number" id="k-inflasi" placeholder="5" class="field-input" min="0" max="50" step="0.1" autocomplete="off" />
+            <span class="input-suffix">%</span>
+          </div>
+          <span class="error-msg" id="k-inflasi-err"></span>
+          <button class="btn-primary mt-16" onclick="calcKendaraanIntermediate()">Hitung Harga Masa Depan</button>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="form-step" id="k-intermediate">
+          <div class="intermediate-card">
+            <p class="int-label">Harga Kendaraan Masa Depan</p>
+            <p class="int-value" id="k-futurePrize">—</p>
+            <div class="int-details">
+              <div class="int-row"><span>DP Masa Depan</span><span id="k-futureDP">—</span></div>
+            </div>
+          </div>
+          <p class="section-divider">Isi strategi tabungan / investasimu</p>
+
+          <div class="form-step active" id="k-s5">
+            <label class="field-label">Dana Yang Dimiliki Saat Ini</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="k-danaAwal" placeholder="30.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="k-danaAwal-err"></span>
+          </div>
+
+          <div class="form-step" id="k-s6">
+            <label class="field-label">Investasi Bulanan</label>
+            <div class="input-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="k-bulanInv" placeholder="3.000.000" class="field-input currency-input" autocomplete="off" />
+            </div>
+            <span class="error-msg" id="k-bulanInv-err"></span>
+          </div>
+
+          <div class="form-step" id="k-s7">
+            <label class="field-label">Return Investasi Tahunan</label>
+            <div class="input-wrap">
+              <input type="number" id="k-return" placeholder="10" class="field-input" min="0" max="100" step="0.1" autocomplete="off" />
+              <span class="input-suffix">%</span>
+            </div>
+            <span class="error-msg" id="k-return-err"></span>
+            <button class="btn-primary mt-16" onclick="calcKendaraanFinal()">Lihat Hasil</button>
+          </div>
+        </div>
+
+        <!-- Final Result -->
+        <div class="form-step" id="k-result">
+          <div class="result-section" id="k-resultContent"></div>
+          <button class="btn-secondary mt-16" onclick="resetCalc('kendaraan')">Hitung Ulang</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INVESTASI PAGE ===================== -->
+    <section class="page" id="investasiPage">
+      <div class="calc-header">
+        <div class="calc-icon-wrap" style="background:linear-gradient(135deg,#78350f22,#fbbf2422);">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="1" x2="12" y2="23"></line>
+            <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+          </svg>
+        </div>
+        <div>
+          <h2 class="calc-title">Kalkulator Investasi</h2>
+          <p class="calc-sub">Simulasikan pertumbuhan investasimu</p>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <div class="form-step active" id="i-s1">
+          <label class="field-label">Target Uang Yang Ingin Dicapai</label>
+          <div class="input-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="i-target" placeholder="1.000.000.000" class="field-input currency-input" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="i-target-err"></span>
+        </div>
+
+        <div class="form-step" id="i-s2">
+          <label class="field-label">Waktu Mencapai Target</label>
+          <div class="input-wrap">
+            <input type="number" id="i-tahun" placeholder="10" class="field-input" min="0" step="0.5" autocomplete="off" />
+            <span class="input-suffix">tahun</span>
+          </div>
+          <span class="error-msg" id="i-tahun-err"></span>
+        </div>
+
+        <div class="form-step" id="i-s3">
+          <label class="field-label">Dana Yang Dimiliki Saat Ini</label>
+          <div class="input-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="i-danaAwal" placeholder="50.000.000" class="field-input currency-input" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="i-danaAwal-err"></span>
+        </div>
+
+        <div class="form-step" id="i-s4">
+          <label class="field-label">Investasi Bulanan</label>
+          <div class="input-wrap">
+            <span class="input-prefix">Rp</span>
+            <input type="text" id="i-bulanInv" placeholder="5.000.000" class="field-input currency-input" autocomplete="off" />
+          </div>
+          <span class="error-msg" id="i-bulanInv-err"></span>
+        </div>
+
+        <div class="form-step" id="i-s5">
+          <label class="field-label">Return Investasi Tahunan</label>
+          <div class="input-wrap">
+            <input type="number" id="i-return" placeholder="12" class="field-input" min="0" max="100" step="0.1" autocomplete="off" />
+            <span class="input-suffix">%</span>
+          </div>
+          <span class="error-msg" id="i-return-err"></span>
+          <button class="btn-primary mt-16" onclick="calcInvestasiFinal()">Hitung Hasil</button>
+        </div>
+
+        <!-- Final Result -->
+        <div class="form-step" id="i-result">
+          <div class="result-section" id="i-resultContent"></div>
+          <button class="btn-secondary mt-16" onclick="resetCalc('investasi')">Hitung Ulang</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
